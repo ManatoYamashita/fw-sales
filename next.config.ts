@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
     turbopackFileSystemCacheForBuild: false,
   },
   cacheComponents: true,
+  // Partial Prefetching (<Link> の先読みをルートごとの App Shell に絞る) はまだ採らない。
+  // 未設定でも false と同じ挙動だが、16.5 から未設定だと build のたびに警告が出るため明示する。
+  // 次のメジャーで常時有効になる。true へ移す前に、URL データを <Suspense> の外で読む
+  // 箇所 (next dev の insight) と data-table-row の router.prefetch の挙動を確かめる (#419)。
+  partialPrefetching: false,
   // `'use cache'` 共通プロファイル。無効化は全 mutation の revalidateTag(タグ駆動)が
   // 担うため、TTL は保険として長めに設定する。stale 5m / revalidate 6h / expire 7d。
   //
