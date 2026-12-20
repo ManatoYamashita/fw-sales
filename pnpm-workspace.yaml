@@ -20,3 +20,17 @@ overrides:
   'proxy-addr@<2.0.8': ^2.0.8
   'piscina@>=4.0.0 <4.9.4': ^4.9.4
   '@xhmikosr/decompress@>=11.0.0 <11.1.4': ^11.1.4
+  # Parents pin these exactly or to a vulnerable range even in their latest releases:
+  # - semver: GHSA-rfgr-cjwv-66j6 (ReDoS). @workflow/core pins 7.7.4.
+  # - minimatch: GHSA-g3hv-75wg-m249 / GHSA-c859-jr93-m5j4, fixed only in 11.x.
+  #   @oclif/core (^10) and @swc/cli (^9) only call the named `minimatch()` export,
+  #   which 11.x keeps.
+  # - css-what: GHSA-4x64-245j-54h4 / GHSA-2xp8-p559-r942 / GHSA-9j36-46c5-8qff,
+  #   fixed only in 8.1.x. cheerio-select / css-select (^6) use parse/stringify,
+  #   whose API 8.x keeps; 8.x is ESM-only and is loaded through require(esm).
+  # - esbuild: GHSA-67mh-4wv8-2f99. @esbuild-kit/core-utils (drizzle-kit) pins ~0.18.20
+  #   and only uses transform APIs; 0.25.x is what drizzle-kit itself already depends on.
+  'semver@>=7.0.0 <7.8.6': ^7.8.6
+  'minimatch@>=7.0.0 <11.0.8': ^11.0.8
+  'css-what@>=2.0.0 <8.1.0': ^8.1.0
+  'esbuild@<0.25.0': ^0.25.12
